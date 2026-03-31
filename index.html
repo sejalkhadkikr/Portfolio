@@ -592,6 +592,103 @@
   }
 
   .sys p { margin: 0; }
+    .case-study-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 26px;
+}
+
+@media (max-width: 860px) {
+  .case-study-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.case-study-card {
+  border: 1px solid var(--faint);
+  border-radius: var(--radius);
+  padding: 18px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  transition: transform 220ms var(--ease), background var(--dur) var(--ease);
+}
+
+.case-study-card:hover {
+  transform: translateY(-2px);
+  background: var(--surface-2);
+}
+
+.case-study-tag {
+  display: inline-block;
+  margin-bottom: 12px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.case-study-card h3 {
+  margin: 0 0 10px;
+  font-size: 16px;
+  letter-spacing: -0.01em;
+  color: var(--text);
+  font-weight: 650;
+}
+
+.case-study-card p {
+  margin: 0 0 14px;
+  color: var(--text-soft);
+}
+
+.case-study-points {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.case-study-points li {
+  position: relative;
+  padding-left: 14px;
+  margin: 8px 0;
+  color: var(--muted);
+}
+
+.case-study-points li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.78em;
+  width: 5px;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--accent-dot);
+}
+
+.case-study-cta-wrap {
+  margin-top: 24px;
+  text-align: center;
+}
+
+.case-study-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 18px;
+  border-radius: 999px;
+  border: 1px solid var(--faint);
+  background: var(--accent-2);
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 600;
+  transition: transform 220ms var(--ease), background var(--dur) var(--ease);
+}
+
+.case-study-cta:hover {
+  background: var(--faint-2);
+  transform: translateY(-1px);
+}
 
   /* Footer */
   footer { padding: clamp(36px, 6vw, 84px) 0; }
@@ -884,19 +981,72 @@
     <div class="divider" role="separator" aria-hidden="true"></div>
 
     <!-- CASE STUDIES -->
-    <section id="case-studies">
-      <div class="wrap">
-        <div class="reading reveal">
-          <h2>Case studies</h2>
-          <p>
-            A small set of deep dives will live here, each written like an internal product memo: context, constraints, decisions, tradeoffs, and outcomes.
-          </p>
-          <p class="fine">
-            Coming next: 0→1 wellness MVP operating system · AI healthtech requirements + validation loop · enterprise SaaS sizing narrative.
-          </p>
-        </div>
+<section id="case-studies">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="reading">
+        <h2>Case studies</h2>
+        <p>
+          A curated set of work across 0→1 product builds, candidate intelligence systems, and enterprise SaaS strategy, each shaped by constraints, tradeoffs, and execution reality.
+        </p>
       </div>
-    </section>
+
+      <div class="case-study-grid" aria-label="Case study teaser cards">
+
+        <article class="case-study-card">
+          <div class="case-study-tag">Wellness Tech · 0→1</div>
+          <h3>Minx</h3>
+          <p>
+            Early-stage product work focused on shaping a wellness MVP with stronger operating structure, clearer scope, and scalable content thinking.
+          </p>
+          <ul class="case-study-points">
+            <li>MVP framing and scope clarity</li>
+            <li>Onboarding, content, and delivery structure</li>
+            <li>Execution systems for fast-moving teams</li>
+          </ul>
+        </article>
+
+        <article class="case-study-card">
+          <div class="case-study-tag">AI / Hiring Systems</div>
+          <h3>WinWinLabs</h3>
+          <p>
+            Candidate-side platform thinking centered on scoring logic, gap visibility, recommendation flows, and building trust through clearer diagnostic systems.
+          </p>
+          <ul class="case-study-points">
+            <li>Assessment and credibility signal design</li>
+            <li>Gap analysis and roadmap logic</li>
+            <li>Product structure for measurable readiness</li>
+          </ul>
+        </article>
+
+        <article class="case-study-card">
+          <div class="case-study-tag">Enterprise SaaS · GTM</div>
+          <h3>SAP Concur</h3>
+          <p>
+            Strategic work around segmentation, opportunity sizing, and executive-ready narrative for enterprise growth decisions in a complex market.
+          </p>
+          <ul class="case-study-points">
+            <li>Segmentation and TAM-informed thinking</li>
+            <li>Decision-ready strategy synthesis</li>
+            <li>Cross-functional planning support</li>
+          </ul>
+        </article>
+
+      </div>
+
+      <div class="case-study-cta-wrap">
+        <a
+          class="case-study-cta"
+          href="https://sejalkhadkikar-productthinker.netlify.app"
+          target="_blank"
+          rel="noreferrer"
+        >
+          View Full Case Studies <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
 
     <div class="divider" role="separator" aria-hidden="true"></div>
 
